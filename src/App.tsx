@@ -1,10 +1,20 @@
-import './App.css';
+import "./App.css";
+import React from "react";
 
-export function App() {
-  return (
-    <>
-      <h1>Parcel React App</h1>
-      <p>Edit <code>src/App.tsx</code> to get started!</p>
-    </>
-  );
-}
+///Restaurant app
+
+//header
+//- logo,
+//- menu items
+//body
+//- search
+//-resto card
+//-food descritption
+//footer
+//-address details
+
+const App = () => {
+  return <div>saalss</div>;
+};
+
+export default App;
