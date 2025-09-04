@@ -7,6 +7,25 @@
   height: 100%;
 } */
 
+/* Make body & html take full height */
+/* html,
+body {
+  height: 100%;
+  margin: 0;
+} */
+
+/* App container */
+/* .app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+} */
+
+/* Make body grow to push footer down */
+/* .body {
+  flex: 1;
+} */
+
 /* Header */
 
 .header {
@@ -45,6 +64,10 @@
 .nav-items li:hover {
   color: darkblue;
   text-decoration: underline;
+}
+.login {
+  padding: 0 20px;
+  cursor: pointer;
 }
 
 /* Header Mobile */
@@ -104,6 +127,13 @@
 .search-btn button:hover {
   /* color: lightseagreen; */
   background-color: #0056b3;
+}
+.rated-btn button {
+  /* width: 50%;
+  height: 40%; */
+  background-color: darkgray;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
 /* Card container layout */
@@ -187,4 +217,16 @@
 
 .footer-links a:hover {
   text-decoration: underline;
+}
+
+/* shimmer-ui */
+.shimmer-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.shimmer-card {
+  margin: 20px;
+  width: 200px;
+  height: 400px;
+  background-color: #f0f0f0;
 }
