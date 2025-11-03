@@ -1,6 +1,8 @@
 import RestroCard from "./RestaurantCard";
 import { useEffect, useState } from "react";
 import Shimmer from "./Shimmer";
+import { Link } from "react-router-dom";
+import useOnlineStatus from "../utils/useOnlineStatus";
 
 const Body = () => {
   const [listOfRestaurants, setListOfRestaurant] = useState([]);
@@ -23,13 +25,13 @@ const Body = () => {
 
   const Restrofilter = () => {
     const filter = listOfRestaurants.filter(
-      (item) => item.info?.avgRating > 4.5
+      (item: any) => item.info?.avgRating > 4.5
     );
     setfilteredRestaurants(filter);
   };
 
   const SearchList = () => {
-    let filteredsearch = listOfRestaurants.filter((e) =>
+    let filteredsearch = listOfRestaurants.filter((e: any) =>
       e.info?.name?.toLowerCase().includes(selectText.toLowerCase())
     );
 
@@ -51,37 +53,48 @@ const Body = () => {
   // if (listOfRestaurants.length === 0) {
   //   return <Shimmer />;
   // }
+  const onlineStatus = useOnlineStatus(); //custom hooks
+  console.log("Online status:", onlineStatus);
+  if (onlineStatus === false) {
+    return <h1>🔴 You are offline!! Please check your internet connection</h1>;
+  }
 
   return listOfRestaurants.length == 0 ? (
     <Shimmer />
   ) : (
-    <div className="body">
-      <div className="searchbar">
-        <div className="search">
-          <input
-            type="text"
-            value={selectText}
-            onChange={(e) => setSelectText(e.target.value)}
-          />
+    (console.log("Rendered Body", listOfRestaurants),
+    (
+      <div className="body">
+        <div className="flex justify-center items-center">
+          <div className="m-4 p-4 ">
+            <input
+              type="text"
+              value={selectText}
+              className="border border-solid  px-20 py-4 rounded-md"
+              onChange={(e) => setSelectText(e.target.value)}
+            />
+          </div>
+          <div className="p-4 m-4 bg-blue-100 rounded-3xl">
+            <button onClick={SearchList}>Search</button>
+          </div>
+          <div className="p-4 m-4 bg-green-100 rounded-2xl">
+            <button onClick={Restrofilter}> Top Rated Restro</button>
+          </div>
         </div>
-        <div className="search-btn">
-          <button onClick={SearchList}>Search</button>
-        </div>
-        <div className="rated-btn">
-          <button onClick={Restrofilter}> Top Rated Restro</button>
-        </div>
-      </div>
 
-      <div className="card-container">
-        {filteredRestaurants.length === 0 ? (
-          <Shimmer /> // ✅ shimmer when no matching results
-        ) : (
-          filteredRestaurants.map((item, index) => (
-            <RestroCard key={index} resData={item} />
-          ))
-        )}
+        <div className="flex flex-wrap">
+          {filteredRestaurants.length === 0 ? (
+            <Shimmer /> // ✅ shimmer when no matching results
+          ) : (
+            filteredRestaurants.map((item: any) => (
+              <Link key={item.info.id} to={`/restaurants/${item.info.id}`}>
+                <RestroCard resData={item} />
+              </Link>
+            ))
+          )}
+        </div>
       </div>
-    </div>
+    ))
   );
 };
 

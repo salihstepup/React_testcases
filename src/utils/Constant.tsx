@@ -3,3 +3,6 @@ export const CDN_URL =
 
 export const LOGO_URL =
   "https://images.seeklogo.com/logo-png/37/1/food-logo-png_seeklogo-379050.png";
+
+export const MENU_API =
+  "https://www.swiggy.com/dapi/menu/v4/full?lat=12.9351929&lng=77.62448069999999&menuId=";
