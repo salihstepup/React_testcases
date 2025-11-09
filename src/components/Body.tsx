@@ -1,13 +1,16 @@
-import RestroCard from "./RestaurantCard";
-import { useEffect, useState } from "react";
+import RestroCard, { withpromotedLabel } from "./RestaurantCard";
+import { useEffect, useState, useContext } from "react";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "../utils/UserContext";
 
 const Body = () => {
   const [listOfRestaurants, setListOfRestaurant] = useState([]);
   const [filteredRestaurants, setfilteredRestaurants] = useState([]);
   const [selectText, setSelectText] = useState("");
+
+  const RestroCardPromoted = withpromotedLabel(RestroCard);
 
   useEffect(() => {
     fetchData();
@@ -58,7 +61,7 @@ const Body = () => {
   if (onlineStatus === false) {
     return <h1>🔴 You are offline!! Please check your internet connection</h1>;
   }
-
+  const { setLoggedInUser, loggedInUser } = useContext(UserContext);
   return listOfRestaurants.length == 0 ? (
     <Shimmer />
   ) : (
@@ -80,15 +83,28 @@ const Body = () => {
           <div className="p-4 m-4 bg-green-100 rounded-2xl">
             <button onClick={Restrofilter}> Top Rated Restro</button>
           </div>
+          <div className="p-4 m-4 bg-yellow-100 rounded-2xl">
+            <label>Search by Name :</label>
+            <input
+              type="text"
+              placeholder="Enter User name"
+              value={loggedInUser ?? ""} // avoid controlled/uncontrolled warning
+              onChange={(e) => setLoggedInUser?.(e.target.value)} //setLoggedInUser optional aan so ? ith ittu allel error verum matte placel required akende verum
+            />
+          </div>
         </div>
-
         <div className="flex flex-wrap">
           {filteredRestaurants.length === 0 ? (
             <Shimmer /> // ✅ shimmer when no matching results
           ) : (
             filteredRestaurants.map((item: any) => (
               <Link key={item.info.id} to={`/restaurants/${item.info.id}`}>
-                <RestroCard resData={item} />
+                {/* if the restaurant is prompted then add a promted label to it , it is an HOC concept, promoted coming from api*/}
+                {item.info.promoted ? (
+                  <RestroCardPromoted resData={item} />
+                ) : (
+                  <RestroCard resData={item} />
+                )}
               </Link>
             ))
           )}

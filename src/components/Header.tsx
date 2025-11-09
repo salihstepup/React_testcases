@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { LOGO_URL } from "../utils/Constant";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import userContext from "../utils/UserContext";
 
 const Header = () => {
   const [btnName, setBtnName] = useState("Login");
@@ -20,6 +21,10 @@ const Header = () => {
     }
   };
   const onlineStatus = useOnlineStatus(); //custom hooks
+
+  const data = useContext(userContext); //usercontext use chynne context nte value edkan
+  //or directly use destructuring like below
+  // const {loggedInUser} = useContext(userContext)
   return (
     <div className="flex justify-between shadow-lg sm:bg-white  lg:bg-white-100">
       <div className="logo">
@@ -54,6 +59,7 @@ const Header = () => {
           >
             {btnName}
           </button>
+          <li className="font-bold">{data.loggedInUser}</li>
         </ul>
       </div>
     </div>
