@@ -4,7 +4,6 @@ import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import UserContext from "../utils/UserContext";
-
 const Body = () => {
   const [listOfRestaurants, setListOfRestaurant] = useState([]);
   const [filteredRestaurants, setfilteredRestaurants] = useState([]);
@@ -25,6 +24,22 @@ const Body = () => {
     setListOfRestaurant(list);
     setfilteredRestaurants(list);
   };
+  // const fetchData = async () => {
+  //   const data = await fetch("https://pastebin.com/raw/0QcdEDBL");
+  //   const json = await data.json();
+
+  //   // const list =
+  //   //   json?.data?.cards?.[1]?.card?.card?.gridElements?.infoWithStyle
+  //   //     ?.restaurants ?? [];
+  //   const list =
+  //     json?.data?.cards?.find(
+  //       (card: any) =>
+  //         card?.card?.card?.gridElements?.infoWithStyle?.restaurants
+  //     )?.card?.card?.gridElements?.infoWithStyle?.restaurants ?? [];
+
+  //   setListOfRestaurant(list);
+  //   setfilteredRestaurants(list);
+  // };
 
   const Restrofilter = () => {
     const filter = listOfRestaurants.filter(
@@ -62,7 +77,7 @@ const Body = () => {
     return <h1>🔴 You are offline!! Please check your internet connection</h1>;
   }
   const { setLoggedInUser, loggedInUser } = useContext(UserContext);
-  return listOfRestaurants.length == 0 ? (
+  return listOfRestaurants?.length == 0 ? (
     <Shimmer />
   ) : (
     (console.log("Rendered Body", listOfRestaurants),
@@ -72,6 +87,7 @@ const Body = () => {
           <div className="m-4 p-4 ">
             <input
               type="text"
+              data-testid="search-input" // for testing purpose of input label we can give this
               value={selectText}
               className="border border-solid  px-20 py-4 rounded-md"
               onChange={(e) => setSelectText(e.target.value)}

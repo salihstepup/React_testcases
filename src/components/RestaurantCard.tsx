@@ -1,13 +1,15 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 
 import { CDN_URL } from "../utils/Constant";
-import userContext from "../utils/UserContext";
+import UserContext from "../utils/UserContext";
 
 const RestroCard = ({ resData }: any) => {
   // const { resData } = props;
   if (!resData || !resData.info) {
     return null; // or a loader
   }
+
+  console.log("thumbu", resData);
 
   const {
     name,
@@ -19,10 +21,13 @@ const RestroCard = ({ resData }: any) => {
     sla,
   } = resData?.info;
 
-  const { loggedInUser } = useContext(userContext); //destructuring example of usercontext, for example only
+  const { loggedInUser } = useContext(UserContext); //destructuring example of usercontext, for example only
   //<UserContext.Consumer> {({ loggedInUser }) => <h1>{loggedInUser}</h1>}</UserContext.Consumer> this is another way using consumer to access context in both functional and class component
   return (
-    <div className="flex flex-col m-4 p-4 w-60  shadow-lg hover:bg-gray-300 rounded-lg bg-gray-100">
+    <div
+      data-testid="resCard" // for testing purpose of restaurant card we can give this
+      className="flex flex-col m-4 p-4 w-60  shadow-lg hover:bg-gray-300 rounded-lg bg-gray-100"
+    >
       <div className="food">
         <img
           className="rounded-md"
